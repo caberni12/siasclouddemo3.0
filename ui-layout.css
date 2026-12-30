@@ -1,0 +1,42 @@
+/* SiasCloud · controles y distribución compartidos del ERP. */
+.workspace,.content,.card,.form-grid,.two-col,.grid,
+.form-grid>* ,.two-col>* ,.grid>* {min-width:0}
+.form-grid>label,.form-stack>label {min-width:0;overflow-wrap:anywhere}
+.form-grid input:not([type=checkbox]):not([type=radio]),
+.form-grid select,.form-grid textarea {min-width:0;max-width:100%}
+.table-wrap {min-width:0;max-width:100%;overscroll-behavior-inline:contain}
+.hr-shell,.sias-audit-root {grid-template-columns:minmax(0,1fr);min-width:0}
+.hr-shell>*,.sias-audit-root>* {min-width:0}
+.hr-panel,.hr-table-scroll {min-width:0;max-width:100%}
+.hr-table-scroll {overscroll-behavior-inline:contain}
+.sias-audit-pager,.sias-audit-filter-buttons {flex-wrap:wrap}
+.card>h2 {margin-top:0;font-size:16px;line-height:1.4}
+.grid.kpis:not(.modern-kpis) {grid-template-columns:repeat(4,minmax(0,1fr))}
+.card.kpi:not(.premium-kpi) {display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.card.kpi:not(.premium-kpi)>span {display:block;line-height:1.45;font-size:11px;color:var(--text-2)}
+.card.kpi:not(.premium-kpi)>strong {display:block;max-width:100%;font-size:24px;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.list-item>div,.list-item>span {min-width:0;overflow-wrap:anywhere}
+.list-item>.btn,.list-item>input.switch {flex-shrink:0}
+.modal-card {min-width:0;max-height:calc(100dvh - 32px)}
+.modal-head,.modal-actions {flex-shrink:0}
+.modal-head {gap:12px}
+.modal-head h3 {min-width:0;line-height:1.4;overflow-wrap:anywhere}
+.modal-head .icon-btn {flex:0 0 32px}
+.modal-body,#modalBody {min-height:0;overscroll-behavior:contain}
+.modal-actions {flex-wrap:wrap}
+#siasHelpDialog .help-card {max-height:88dvh}
+.help-toolbar input {min-width:0}
+.help-layout {grid-template-columns:minmax(180px,260px) minmax(0,1fr);min-height:0}
+.help-layout article,.help-layout nav {min-width:0;overflow-wrap:anywhere}
+@media(max-width:700px){
+ .help-layout {grid-template-columns:minmax(0,1fr)}
+ .grid.kpis:not(.modern-kpis) {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .modal-card {max-height:calc(100dvh - 16px)}
+ .modal-actions .btn {min-width:0;flex:1 1 auto}
+ .modal-head {height:auto;min-height:56px;padding-top:12px;padding-bottom:12px}
+ label.switch {min-height:40px}
+ .sias-audit-filters {grid-template-columns:minmax(0,1fr)}
+ .toolbar>div,.retail-head>div:first-child {min-width:0}
+}

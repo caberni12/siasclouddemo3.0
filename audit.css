@@ -1,0 +1,51 @@
+/* SiasCloud C17 - Auditoría avanzada; sin alterar los estilos de otras áreas */
+.sias-audit-root{display:grid;gap:16px}
+.sias-audit-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.sias-audit-summary>div{background:var(--surface,#fff);border:1px solid var(--border,#dde5f2);border-radius:14px;padding:14px 17px;display:grid;gap:4px}
+.sias-audit-summary strong{font-size:23px;font-weight:800;color:var(--text,#17243a)}
+.sias-audit-summary span{font-size:12px;color:var(--muted,#64748b)}
+.sias-audit-filters{display:grid;grid-template-columns:1fr 1fr 1.4fr 1fr 1fr auto;gap:10px;align-items:end;margin:15px 0 18px}
+.sias-audit-filters label{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--muted,#64748b);min-width:0}
+.sias-audit-filters select,.sias-audit-filters input{height:36px;min-width:0;width:100%;font:inherit;border-radius:9px;border:1px solid var(--border,#cdd7e4);padding:5px 8px;color:var(--text,#17243a);background:#fff}
+.sias-audit-filter-buttons,.sias-audit-pager{display:flex;align-items:center;gap:8px}
+.sias-audit-root td small{display:block;margin-top:3px;color:var(--muted,#64748b);font-size:10px;max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sias-audit-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.sias-audit-pager{justify-content:flex-end;margin-top:14px;font-size:12px;color:var(--muted,#64748b)}
+.sias-audit-dialog{width:min(780px,calc(100vw - 26px));max-height:min(90vh,940px);overflow:auto;border:1px solid var(--border,#dce4f0);border-radius:16px;padding:22px;background:#fff;color:var(--text,#142237);box-shadow:0 25px 65px #09223844}
+.sias-audit-dialog::backdrop{background:#07142699}
+.sias-audit-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.sias-audit-dialog-head h3{margin:0;font-size:18px}
+.sias-audit-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sias-audit-detail-grid>div{border:1px solid var(--border,#dce4f0);border-radius:10px;padding:10px;min-width:0;display:grid;gap:4px}
+.sias-audit-detail-grid small{color:var(--muted,#64748b);font-size:11px}
+.sias-audit-detail-grid strong{font-size:12px;font-weight:700;overflow-wrap:anywhere}
+.sias-audit-detail-title{font-weight:800;font-size:13px;margin-top:18px;margin-bottom:7px}
+.sias-audit-json{background:#f4f7fb;color:#23314a;border:1px solid #e2e9f2;border-radius:11px;padding:13px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 ui-monospace,Consolas,monospace;max-height:280px;overflow:auto}
+.sias-audit-dialog-foot{display:flex;justify-content:flex-end;margin-top:18px}
+@media(max-width:1250px){.sias-audit-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.sias-audit-summary{grid-template-columns:1fr}.sias-audit-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.sias-audit-detail-grid{grid-template-columns:1fr}}
+/* C30 R13 — Centro de Monitoreo y Diagnóstico */
+.sias-monitor-center{min-width:0}
+.sias-monitor-header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.sias-monitor-header h2{margin-bottom:4px}
+.sias-monitor-health{font-size:12px;font-weight:800;color:var(--text,#17243a)}
+.sias-monitor-meta,.sias-monitor-note{font-size:11px;color:var(--muted,#64748b);margin:10px 0 14px}
+.sias-monitor-note{padding:9px 12px;border:1px solid var(--border,#dde5f2);border-radius:10px}
+.sias-monitor-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0}
+.sias-monitor-stats>div{display:grid;gap:5px;padding:13px;border:1px solid var(--border,#dce4f0);background:var(--surface,#fff);border-radius:12px;min-width:0}
+.sias-monitor-stats strong{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text,#17243a)}
+.sias-monitor-stats span{font-size:11px;color:var(--muted,#64748b)}
+.sias-monitor-sources{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+.sias-monitor-source{padding:12px;min-width:0;border:1px solid var(--border,#dce4f0);border-radius:12px;background:var(--surface,#fff)}
+.sias-monitor-source-title{display:flex;justify-content:space-between;align-items:flex-start;gap:7px;flex-wrap:wrap;font-size:12px}
+.sias-monitor-source-title strong{font-size:12px;line-height:1.5}
+.sias-monitor-source-detail{margin-top:8px;font-size:11px;color:var(--muted,#64748b)}
+.sias-monitor-filters{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1fr auto;gap:10px;align-items:end;margin:16px 0}
+.sias-monitor-filters label{display:grid;gap:5px;font-size:11px;font-weight:700;color:var(--muted,#64748b);min-width:0}
+.sias-monitor-filters input,.sias-monitor-filters select{height:37px;min-width:0;width:100%;font:inherit;padding:6px 8px;border:1px solid var(--border,#cdd7e4);border-radius:9px;background:#fff;color:var(--text,#17243a)}
+.sias-monitor-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sias-monitor-message{max-width:360px;min-width:185px;overflow-wrap:anywhere;font-size:12px;line-height:1.5}
+.sias-monitor-error{padding:12px;color:#aa2830;font-weight:700;font-size:12px}
+@media(max-width:1300px){.sias-monitor-stats{grid-template-columns:repeat(3,minmax(0,1fr))}.sias-monitor-sources{grid-template-columns:repeat(2,minmax(0,1fr))}.sias-monitor-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.sias-monitor-stats,.sias-monitor-sources,.sias-monitor-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.sias-monitor-header{align-items:flex-start}.sias-monitor-message{min-width:160px}}
+@media(max-width:470px){.sias-monitor-stats,.sias-monitor-sources,.sias-monitor-filters{grid-template-columns:1fr}}

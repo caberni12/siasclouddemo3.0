@@ -1,0 +1,1107 @@
+{
+  "version": "B28.16",
+  "articles": [
+    {
+      "route": "warehouses",
+      "title": "Bodegas",
+      "group": "Operación",
+      "permission": "INVENTORY_VIEW",
+      "summary": "Administra ubicaciones de stock y su relación con sucursales.",
+      "steps": [
+        "Revisa las bodegas activas de la sede.",
+        "Crea o edita una bodega si tienes permiso de administración.",
+        "Verifica nombre, sucursal y estado antes de guardar.",
+        "Utiliza la misma bodega correcta al recibir, vender o transferir mercancía."
+      ],
+      "notes": [
+        "Una transferencia necesita bodega de origen y destino distintas."
+      ],
+      "keywords": [
+        "warehouses",
+        "Bodegas",
+        "Operación",
+        "bodegas"
+      ]
+    },
+    {
+      "route": "cash",
+      "title": "Caja y cierres",
+      "group": "Operación",
+      "permission": "POS_VIEW",
+      "summary": "Controla la apertura, los movimientos y el arqueo por operador.",
+      "steps": [
+        "Selecciona la sucursal concreta y abre Caja y cierres.",
+        "Identifica la caja, el cajero y el monto inicial; confirma si existe sesión abierta.",
+        "Durante el turno, registra movimientos de caja con su motivo.",
+        "Al cierre, contabiliza efectivo, tarjetas y transferencias.",
+        "Compara los medios declarados con el sistema; revisa diferencias y guarda el cierre."
+      ],
+      "notes": [
+        "Una caja ocupada por otro operador no debe abrirse con otra sesión.",
+        "La conciliación de tarjetas y transferencias con el banco es una operación posterior."
+      ],
+      "keywords": [
+        "cash",
+        "Caja y cierres",
+        "Operación",
+        "caja",
+        "y",
+        "cierres"
+      ]
+    },
+    {
+      "route": "receipts",
+      "title": "Ingresos de mercadería",
+      "group": "Operación",
+      "permission": "INVENTORY_VIEW",
+      "summary": "Registra entradas documentadas a las bodegas.",
+      "steps": [
+        "Selecciona bodega y sucursal de destino.",
+        "Identifica proveedor y documento de referencia, cuando corresponda.",
+        "Agrega productos, cantidades y unidad de medida.",
+        "Confirma el ingreso y revisa que el movimiento figure en inventario."
+      ],
+      "notes": [
+        "Evita ingresar dos veces la misma recepción."
+      ],
+      "keywords": [
+        "receipts",
+        "Ingresos de mercadería",
+        "Operación",
+        "ingresos",
+        "de",
+        "mercadería"
+      ]
+    },
+    {
+      "route": "supplies",
+      "title": "Insumos y costos",
+      "group": "Operación",
+      "permission": "PRODUCT_VIEW",
+      "summary": "Gestiona insumos, fórmulas y costos utilizados en productos.",
+      "steps": [
+        "Abre los productos clasificados como insumos.",
+        "Comprueba sus unidades y costos vigentes.",
+        "En recetas, asocia insumos, cantidades y rendimiento.",
+        "Guarda y valida el costo calculado frente a la receta original."
+      ],
+      "notes": [
+        "Una receta mal configurada puede distorsionar costos; revisa unidades y rendimientos."
+      ],
+      "keywords": [
+        "supplies",
+        "Insumos y costos",
+        "Operación",
+        "insumos",
+        "y",
+        "costos"
+      ]
+    },
+    {
+      "route": "inventory",
+      "title": "Inventario",
+      "group": "Operación",
+      "permission": "INVENTORY_VIEW",
+      "summary": "Consulta existencias y movimientos por producto, bodega y sucursal.",
+      "steps": [
+        "Selecciona la sucursal o la vista consolidada autorizada para consultas.",
+        "Filtra por nombre, SKU, bodega o estado del producto.",
+        "Revisa existencias y mínimos antes de programar reposición.",
+        "Abre el historial para explicar entradas, salidas y ajustes."
+      ],
+      "notes": [
+        "No confundir existencias por bodega con el stock total de toda la empresa."
+      ],
+      "keywords": [
+        "inventory",
+        "Inventario",
+        "Operación",
+        "inventario"
+      ]
+    },
+    {
+      "route": "movements",
+      "title": "Libro de Movimientos",
+      "group": "Operación",
+      "permission": "INVENTORY_VIEW",
+      "summary": "Investiga el origen de variaciones de inventario y su documento de respaldo.",
+      "steps": [
+        "Establece rango de fechas y sucursal autorizada.",
+        "Busca producto, código, cliente, documento, tipo de movimiento u operador.",
+        "Revisa cantidad anterior, cantidad posterior y referencia de origen cuando exista.",
+        "Exporta o conserva el detalle para una investigación de auditoría."
+      ],
+      "notes": [
+        "El total del listado puede estar limitado por el máximo de resultados; acota fechas."
+      ],
+      "keywords": [
+        "movements",
+        "Libro de Movimientos",
+        "Operación",
+        "libro",
+        "de",
+        "movimientos"
+      ]
+    },
+    {
+      "route": "products",
+      "title": "Maestro de Productos",
+      "group": "Operación",
+      "permission": "PRODUCT_VIEW",
+      "summary": "La ficha de producto centraliza SKU, códigos, unidades, precios, impuestos e información de inventario.",
+      "steps": [
+        "Abre Maestro de Productos y usa el buscador para evitar duplicados.",
+        "Selecciona Nuevo o Editar; registra descripción, SKU, unidad, clasificación, precios e impuestos aplicables.",
+        "Completa proveedores, imágenes, atributos y unidades de empaque si corresponde.",
+        "Guarda y comprueba el registro; valida el stock con el módulo Inventario o Libro de Movimientos."
+      ],
+      "notes": [
+        "Los productos por peso pueden operar en kg o g; verifica la unidad base antes de vender.",
+        "La visibilidad en tienda se configura independientemente del stock."
+      ],
+      "keywords": [
+        "products",
+        "Maestro de Productos",
+        "Operación",
+        "maestro",
+        "de",
+        "productos"
+      ]
+    },
+    {
+      "route": "dashboard",
+      "title": "Panel de control",
+      "group": "Operación",
+      "permission": "DASHBOARD_VIEW",
+      "summary": "Consulta los indicadores de actividad de la empresa y los cambios respecto de períodos anteriores.",
+      "steps": [
+        "Comprueba la empresa y la sucursal activa en la barra superior.",
+        "Selecciona un período de consulta cuando el panel ofrezca filtros.",
+        "Revisa los indicadores y abre el módulo relacionado para consultar el detalle.",
+        "Antes de interpretar un total, comprueba si el período o la consulta aparecen incompletos."
+      ],
+      "notes": [
+        "La vista «Todas las sucursales» solo reúne datos autorizados y no habilita operaciones."
+      ],
+      "keywords": [
+        "dashboard",
+        "Panel de control",
+        "Operación",
+        "panel",
+        "de",
+        "control"
+      ]
+    },
+    {
+      "route": "pos",
+      "title": "Punto de Venta",
+      "group": "Operación",
+      "permission": "POS_VIEW",
+      "summary": "Registra ventas con medios de pago, cajero, bodega y documento asociado.",
+      "steps": [
+        "Selecciona una sucursal concreta; «Todas» solo permite consultas.",
+        "Comprueba la apertura de la caja y el cajero asignado.",
+        "Busca o escanea productos, revisa cantidades y unidades (kg/g cuando aplique).",
+        "Identifica al cliente y verifica totales y descuentos autorizados.",
+        "Selecciona medio o combinación de pago, cobra una sola vez y espera la confirmación.",
+        "Desde el documento confirmado, imprime o emite el DTE cuando el permiso lo permita."
+      ],
+      "notes": [
+        "Si hay un tiempo de espera, consulta la venta antes de repetir el cobro para evitar duplicaciones.",
+        "Las ventas sin stock dependen de la política global de inventario."
+      ],
+      "keywords": [
+        "pos",
+        "Punto de Venta",
+        "Operación",
+        "punto",
+        "de",
+        "venta"
+      ]
+    },
+    {
+      "route": "customers",
+      "title": "Clientes",
+      "group": "Comercial",
+      "permission": "CUSTOMER_VIEW",
+      "summary": "Mantén datos de clientes que se utilizarán en ventas y documentos.",
+      "steps": [
+        "Busca por nombre o RUT antes de crear un registro nuevo.",
+        "Completa identificación, dirección, correo y teléfono cuando corresponda.",
+        "Guarda y verifica los datos para facturación.",
+        "Revisa historial comercial y condiciones habilitadas según el perfil."
+      ],
+      "notes": [
+        "Los datos tributarios del receptor deben revisarse antes de emitir un DTE."
+      ],
+      "keywords": [
+        "customers",
+        "Clientes",
+        "Comercial",
+        "clientes"
+      ]
+    },
+    {
+      "route": "purchases",
+      "title": "Compras",
+      "group": "Comercial",
+      "permission": "PURCHASE_VIEW",
+      "summary": "Registra y consulta compras a proveedores y sus documentos.",
+      "steps": [
+        "Selecciona proveedor y comprueba sus datos.",
+        "Registra fecha, documento, productos y costos.",
+        "Asigna bodega y revisa si el movimiento de stock está contemplado.",
+        "Confirma y comprueba el asiento, el libro y el movimiento, si corresponden.",
+        "Las facturas XML recibidas pueden generar la compra en borrador. Verifica el SII y contabilízala desde Documentos recibidos; el ingreso físico de stock se registra por separado."
+      ],
+      "notes": [
+        "El libro de compras y la información externa pueden requerir conciliación."
+      ],
+      "keywords": [
+        "purchases",
+        "Compras",
+        "Comercial",
+        "compras"
+      ]
+    },
+    {
+      "route": "quotes",
+      "title": "Cotizaciones",
+      "group": "Comercial",
+      "permission": "SALES_VIEW",
+      "summary": "Prepara ofertas comerciales antes de convertirlas en operaciones.",
+      "steps": [
+        "Selecciona cliente y agrega productos.",
+        "Comprueba precios, descuentos y condiciones comerciales.",
+        "Guarda la cotización y compártela por el formato disponible.",
+        "Cuando se acepte, continúa al pedido o venta según el flujo habilitado."
+      ],
+      "notes": [
+        "La cotización no registra automáticamente una venta tributaria."
+      ],
+      "keywords": [
+        "quotes",
+        "Cotizaciones",
+        "Comercial",
+        "cotizaciones"
+      ]
+    },
+    {
+      "route": "credits",
+      "title": "Créditos de clientes",
+      "group": "Comercial",
+      "permission": "CREDIT_VIEW",
+      "summary": "Consulta el saldo disponible y las aplicaciones de notas de crédito.",
+      "steps": [
+        "Busca al cliente e identifica su crédito disponible.",
+        "Revisa el documento de origen, fechas y aplicaciones anteriores.",
+        "Al pagar, aplica créditos únicamente con autorización y por el monto disponible.",
+        "Verifica el saldo resultante y la trazabilidad en el historial."
+      ],
+      "notes": [
+        "Emitir una nota de crédito tributaria es distinto de aplicar un saldo como medio de pago."
+      ],
+      "keywords": [
+        "credits",
+        "Créditos de clientes",
+        "Comercial",
+        "créditos",
+        "de",
+        "clientes"
+      ]
+    },
+    {
+      "route": "documents",
+      "title": "Documentos comerciales",
+      "group": "Comercial",
+      "permission": "SALES_VIEW",
+      "summary": "Gestiona el ciclo documental y los estados de cada operación.",
+      "steps": [
+        "Abre Documentos y filtra por tipo, fecha, cliente y estado.",
+        "Consulta la cotización, pedido, guía, venta o compra que dio origen al documento.",
+        "Usa las acciones permitidas para continuar el flujo.",
+        "Revisa PDF y folio tributario existentes antes de intentar una emisión."
+      ],
+      "notes": [
+        "No vuelvas a emitir cuando ya existe un folio asociado; consulta el documento original."
+      ],
+      "keywords": [
+        "documents",
+        "Documentos comerciales",
+        "Comercial",
+        "documentos",
+        "comerciales"
+      ]
+    },
+    {
+      "route": "prices",
+      "title": "Listas de precios",
+      "group": "Comercial",
+      "permission": "PRODUCT_VIEW",
+      "summary": "Gestiona precios diferenciados para clientes, canales y operaciones.",
+      "steps": [
+        "Abre la lista activa y busca el producto por código o nombre.",
+        "Crea o edita una lista autorizada y sus precios.",
+        "Asocia la lista al flujo comercial correspondiente.",
+        "Comprueba el precio en una operación de prueba antes de publicarla."
+      ],
+      "notes": [
+        "Modificar una lista no debe alterar los precios históricos de documentos emitidos."
+      ],
+      "keywords": [
+        "prices",
+        "Listas de precios",
+        "Comercial",
+        "listas",
+        "de",
+        "precios"
+      ]
+    },
+    {
+      "route": "wholesale",
+      "title": "Mayoristas",
+      "group": "Comercial",
+      "permission": "WHOLESALE_VIEW",
+      "summary": "Administra clientes mayoristas, pedidos y condiciones comerciales.",
+      "steps": [
+        "Revisa clientes y condiciones de acceso al portal.",
+        "Verifica listas de precios y crédito disponible.",
+        "Consulta pedidos recibidos y su estado.",
+        "Genera o continúa el flujo comercial autorizado."
+      ],
+      "notes": [
+        "El portal mayorista tiene un acceso independiente al ERP administrativo."
+      ],
+      "keywords": [
+        "wholesale",
+        "Mayoristas",
+        "Comercial",
+        "mayoristas"
+      ]
+    },
+    {
+      "route": "orders",
+      "title": "Pedidos",
+      "group": "Comercial",
+      "permission": "SALES_VIEW",
+      "summary": "Gestiona órdenes comerciales y su continuidad documental.",
+      "steps": [
+        "Abre Pedidos y busca por cliente o número.",
+        "Revisa líneas, cantidades y estado.",
+        "Verifica preparación y disponibilidad de inventario.",
+        "Continúa al despacho o venta manteniendo la referencia original."
+      ],
+      "notes": [
+        "Revisa si el pedido ya fue facturado antes de reutilizarlo en el POS."
+      ],
+      "keywords": [
+        "orders",
+        "Pedidos",
+        "Comercial",
+        "pedidos"
+      ]
+    },
+    {
+      "route": "suppliers",
+      "title": "Proveedores",
+      "group": "Comercial",
+      "permission": "SUPPLIER_VIEW",
+      "summary": "Centraliza identificación y contactos de proveedores.",
+      "steps": [
+        "Busca por RUT o razón social.",
+        "Crea o edita datos de contacto, identificación y condiciones.",
+        "Guarda y utiliza el proveedor en compras autorizadas.",
+        "Comprueba que compras anteriores conservan su historial."
+      ],
+      "notes": [
+        "Evita duplicar proveedores con distintas grafías del RUT."
+      ],
+      "keywords": [
+        "suppliers",
+        "Proveedores",
+        "Comercial",
+        "proveedores"
+      ]
+    },
+    {
+      "route": "staff",
+      "title": "Responsables",
+      "group": "Comercial",
+      "permission": "SALES_VIEW",
+      "summary": "Mantén los responsables comerciales y operativos disponibles en formularios y documentos.",
+      "steps": [
+        "Consulta el listado de vendedores, preparadores, embaladores y otros responsables.",
+        "Registra o edita su nombre, rol y sede autorizada.",
+        "Activa el personal pertinente antes de utilizarlo en una venta o preparación.",
+        "Revisa que los responsables queden vinculados a documentos y registros de auditoría."
+      ],
+      "notes": [
+        "Los responsables operativos no sustituyen los roles de acceso de usuarios."
+      ],
+      "keywords": [
+        "staff",
+        "Responsables",
+        "Comercial",
+        "responsables"
+      ]
+    },
+    {
+      "route": "requests",
+      "title": "Solicitudes web",
+      "group": "Comercial",
+      "permission": "SALES_VIEW",
+      "summary": "Revisa pedidos o solicitudes recibidas desde canales digitales.",
+      "steps": [
+        "Consulta las solicitudes pendientes.",
+        "Abre cada registro y verifica cliente, artículos y observaciones.",
+        "Valida disponibilidad, precios y condiciones antes de procesar.",
+        "Cambia de estado o crea el documento correspondiente según los permisos."
+      ],
+      "notes": [
+        "Una solicitud web no debe considerarse automáticamente un DTE emitido."
+      ],
+      "keywords": [
+        "requests",
+        "Solicitudes web",
+        "Comercial",
+        "solicitudes",
+        "web"
+      ]
+    },
+    {
+      "route": "sales",
+      "title": "Ventas",
+      "group": "Comercial",
+      "permission": "SALES_VIEW",
+      "summary": "Consulta operaciones comerciales y documentos vinculados.",
+      "steps": [
+        "Selecciona período y sucursal autorizada.",
+        "Filtra por cliente, fecha, número o estado del documento.",
+        "Abre el detalle de la operación y revisa pagos y documentos asociados.",
+        "Utiliza los flujos disponibles para imprimir, continuar o emitir sin generar duplicados."
+      ],
+      "notes": [
+        "Una venta interna y un DTE emitido no son el mismo registro."
+      ],
+      "keywords": [
+        "sales",
+        "Ventas",
+        "Comercial",
+        "ventas"
+      ]
+    },
+    {
+      "route": "books",
+      "title": "Libros y Mayor Auxiliar",
+      "group": "Análisis",
+      "permission": "REPORT_VIEW",
+      "summary": "Consulta libros comerciales y saldos contables por cuenta.",
+      "steps": [
+        "Elige el libro y un período.",
+        "Para el Mayor, identifica la cuenta y revisa saldo inicial, Debe, Haber y saldo de cierre.",
+        "Abre movimientos y verifica fecha, asiento, referencia y monto.",
+        "Analiza alertas de asientos descuadrados o registros incompletos antes de exportar.",
+        "Usa Documentos recibidos para compras XML y Conciliación SII para comparar el RCV del período, incluso si la emisión fue anterior."
+      ],
+      "notes": [
+        "El Mayor histórico se presenta consolidado por empresa cuando los asientos no poseen sucursal."
+      ],
+      "keywords": [
+        "books",
+        "Libros y Mayor Auxiliar",
+        "Análisis",
+        "libros",
+        "y",
+        "mayor",
+        "auxiliar"
+      ]
+    },
+    {
+      "route": "reports",
+      "title": "Reportes gerenciales",
+      "group": "Análisis",
+      "permission": "REPORT_VIEW",
+      "summary": "Analiza variaciones de ventas, compras, clientes y documentos con el período seleccionado.",
+      "steps": [
+        "Selecciona el rango de fechas y las sucursales autorizadas.",
+        "Consulta indicadores, tendencias y comparaciones contra el período anterior.",
+        "Revisa concentración por clientes y productos cuando exista esa información.",
+        "Usa filtros para investigar variaciones; exporta cuando el módulo lo permita.",
+        "Verifica advertencias de datos parciales antes de tomar decisiones."
+      ],
+      "notes": [
+        "Ventas menos compras no es utilidad contable ni flujo de caja.",
+        "Los totales dependen de la fecha, estado y origen de cada documento."
+      ],
+      "keywords": [
+        "reports",
+        "Reportes gerenciales",
+        "Análisis",
+        "reportes",
+        "gerenciales"
+      ]
+    },
+    {
+      "route": "billing",
+      "title": "Emisión de documentos tributarios",
+      "group": "Documentos y web",
+      "permission": "BILLING_VIEW",
+      "summary": "Gestiona la emisión, consulta y recuperación de facturas, boletas y otros DTE autorizados.",
+      "steps": [
+        "Selecciona sucursal concreta y documento comercial de origen.",
+        "Comprueba receptor, tipo tributario, montos y formato de impresión.",
+        "Confirma una sola emisión y espera la respuesta del servicio.",
+        "Abre el PDF o consulta el documento emitido desde el historial.",
+        "Si ocurre un timeout, comprueba si existe folio antes de intentar de nuevo."
+      ],
+      "notes": [
+        "Los tipos de documentos habilitados dependen de configuración, permisos y certificación tributaria."
+      ],
+      "keywords": [
+        "billing",
+        "Emisión de documentos tributarios",
+        "Documentos y web",
+        "emisión",
+        "de",
+        "documentos",
+        "tributarios"
+      ]
+    },
+    {
+      "route": "store",
+      "title": "Sitio público para clientes",
+      "group": "Documentos y web",
+      "permission": "SETTINGS_VIEW",
+      "summary": "Configura el catálogo y la experiencia pública de compra.",
+      "steps": [
+        "Abre la configuración del sitio.",
+        "Actualiza marca, textos, enlaces, redes sociales e imágenes desde Administración.",
+        "Selecciona productos visibles y políticas de stock.",
+        "Comprueba el resultado en la tienda pública y sus vistas móviles."
+      ],
+      "notes": [
+        "Los logos deben configurarse desde el sistema, no quedar fijos en la interfaz."
+      ],
+      "keywords": [
+        "store",
+        "Sitio público para clientes",
+        "Documentos y web",
+        "sitio",
+        "público",
+        "para",
+        "clientes"
+      ]
+    },
+    {
+      "route": "banks-cartolas",
+      "title": "Cartolas y conciliación",
+      "group": "Bancos y Tesorería",
+      "permission": "BANK_VIEW",
+      "summary": "Compara movimientos internos con las cartolas bancarias.",
+      "steps": [
+        "Selecciona cuenta y período.",
+        "Importa cartola en el formato admitido.",
+        "Revisa coincidencias y movimientos no conciliados.",
+        "Confirma conciliaciones únicamente tras revisar importes y fechas."
+      ],
+      "notes": [
+        "Los movimientos sin coincidencia requieren investigación, no conciliación forzada."
+      ],
+      "keywords": [
+        "banks-cartolas",
+        "Cartolas y conciliación",
+        "Bancos y Tesorería",
+        "cartolas",
+        "y",
+        "conciliación"
+      ]
+    },
+    {
+      "route": "banks-cuentas",
+      "title": "Cuentas bancarias",
+      "group": "Bancos y Tesorería",
+      "permission": "BANK_VIEW",
+      "summary": "Administra identificación de cuentas y titulares.",
+      "steps": [
+        "Busca la cuenta antes de crear otra.",
+        "Completa banco, cuenta, titular y RUT correspondiente.",
+        "Guarda y verifica asociación a la empresa.",
+        "Desactiva cuentas antiguas con precaución."
+      ],
+      "notes": [
+        "No compartir credenciales de banca electrónica."
+      ],
+      "keywords": [
+        "banks-cuentas",
+        "Cuentas bancarias",
+        "Bancos y Tesorería",
+        "cuentas",
+        "bancarias"
+      ]
+    },
+    {
+      "route": "banks-obligaciones",
+      "title": "Cuentas por pagar",
+      "group": "Bancos y Tesorería",
+      "permission": "BANK_VIEW",
+      "summary": "Consulta compromisos de pago y sus vencimientos.",
+      "steps": [
+        "Filtra obligaciones por estado y vencimiento.",
+        "Comprueba proveedor, importe y documento.",
+        "Registra cambios autorizados en la operación.",
+        "Verifica el pago y su trazabilidad con el banco."
+      ],
+      "notes": [
+        "Una obligación registrada no implica automáticamente un pago efectuado."
+      ],
+      "keywords": [
+        "banks-obligaciones",
+        "Cuentas por pagar",
+        "Bancos y Tesorería",
+        "cuentas",
+        "por",
+        "pagar"
+      ]
+    },
+    {
+      "route": "banks-movimientos",
+      "title": "Movimientos bancarios",
+      "group": "Bancos y Tesorería",
+      "permission": "BANK_VIEW",
+      "summary": "Registra y clasifica movimientos relacionados con tesorería.",
+      "steps": [
+        "Selecciona cuenta bancaria.",
+        "Acota fechas y busca el movimiento.",
+        "Revisa referencia, importe, signo y categoría.",
+        "Concílialo o vincúlalo con el documento correspondiente."
+      ],
+      "notes": [
+        "Evita registrar dos veces una misma línea de cartola."
+      ],
+      "keywords": [
+        "banks-movimientos",
+        "Movimientos bancarios",
+        "Bancos y Tesorería",
+        "movimientos",
+        "bancarios"
+      ]
+    },
+    {
+      "route": "banks",
+      "title": "Resumen de Bancos y Tesorería",
+      "group": "Bancos y Tesorería",
+      "permission": "BANK_VIEW",
+      "summary": "Consulta saldos operativos, movimientos y obligaciones.",
+      "steps": [
+        "Verifica la empresa activa y cuentas disponibles.",
+        "Revisa el resumen y el período.",
+        "Accede a cuentas, movimientos o conciliación según necesidad.",
+        "No confundas saldo contable con saldo confirmado del banco."
+      ],
+      "notes": [
+        "La importación de cartolas no implica una conexión bancaria automática."
+      ],
+      "keywords": [
+        "banks",
+        "Resumen de Bancos y Tesorería",
+        "Bancos y Tesorería",
+        "resumen",
+        "de",
+        "bancos",
+        "y",
+        "tesorería"
+      ]
+    },
+    {
+      "route": "hr-asistencia",
+      "title": "Asistencia",
+      "group": "Recursos Humanos",
+      "permission": "HR_VIEW",
+      "summary": "Consulta eventos o registros de asistencia de colaboradores.",
+      "steps": [
+        "Selecciona trabajador y período.",
+        "Revisa ingresos, salidas y observaciones disponibles.",
+        "Registra o revisa incidencias según el permiso otorgado.",
+        "Exporta información cuando exista esa opción."
+      ],
+      "notes": [
+        "Un registro de asistencia no reemplaza una liquidación de remuneraciones certificada."
+      ],
+      "keywords": [
+        "hr-asistencia",
+        "Asistencia",
+        "Recursos Humanos",
+        "asistencia"
+      ]
+    },
+    {
+      "route": "hr-personas",
+      "title": "Colaboradores",
+      "group": "Recursos Humanos",
+      "permission": "HR_VIEW",
+      "summary": "Mantén los datos básicos y administrativos del personal.",
+      "steps": [
+        "Busca a la persona por nombre o identificador.",
+        "Abre la ficha y revisa información contractual.",
+        "Guarda las modificaciones de acuerdo con permisos.",
+        "Confirma que el registro aparezca en el listado."
+      ],
+      "notes": [
+        "La información personal debe tratarse con acceso restringido."
+      ],
+      "keywords": [
+        "hr-personas",
+        "Colaboradores",
+        "Recursos Humanos",
+        "colaboradores"
+      ]
+    },
+    {
+      "route": "hr-contratos",
+      "title": "Contratos",
+      "group": "Recursos Humanos",
+      "permission": "HR_VIEW",
+      "summary": "Organiza registros contractuales y sus cambios.",
+      "steps": [
+        "Selecciona el trabajador.",
+        "Registra modalidad, fechas y condiciones de contrato.",
+        "Adjunta o genera documentación según opciones disponibles.",
+        "Comprueba vigencia e historial."
+      ],
+      "notes": [
+        "Requiere validación jurídica del contrato antes de su uso formal."
+      ],
+      "keywords": [
+        "hr-contratos",
+        "Contratos",
+        "Recursos Humanos",
+        "contratos"
+      ]
+    },
+    {
+      "route": "hr-liquidaciones",
+      "title": "Liquidaciones",
+      "group": "Recursos Humanos",
+      "permission": "HR_VIEW",
+      "summary": "Consulta y administra documentos remuneracionales disponibles.",
+      "steps": [
+        "Selecciona trabajador y período.",
+        "Comprueba haberes, descuentos y datos del borrador.",
+        "Realiza la revisión contable y previsional externa requerida.",
+        "Genera o guarda la documentación solo después de validar."
+      ],
+      "notes": [
+        "No asumir cálculo automático de AFP, salud, impuesto único, LRE o Previred sin verificar su implementación."
+      ],
+      "keywords": [
+        "hr-liquidaciones",
+        "Liquidaciones",
+        "Recursos Humanos",
+        "liquidaciones"
+      ]
+    },
+    {
+      "route": "hr",
+      "title": "Resumen de Recursos Humanos",
+      "group": "Recursos Humanos",
+      "permission": "HR_VIEW",
+      "summary": "Consulta la gestión de colaboradores y los procesos de personal.",
+      "steps": [
+        "Comprueba la empresa y área autorizada.",
+        "Revisa indicadores disponibles y navega a personas, asistencia o documentos.",
+        "Confirma los registros antes de procesos remuneracionales."
+      ],
+      "notes": [
+        "Los borradores no prueban cálculo automático de AFP, salud, impuesto o envío previsional."
+      ],
+      "keywords": [
+        "hr",
+        "Resumen de Recursos Humanos",
+        "Recursos Humanos",
+        "resumen",
+        "de",
+        "recursos",
+        "humanos"
+      ]
+    },
+    {
+      "route": "hr-permisos",
+      "title": "Vacaciones y permisos",
+      "group": "Recursos Humanos",
+      "permission": "HR_VIEW",
+      "summary": "Gestiona solicitudes y registros de ausencia.",
+      "steps": [
+        "Selecciona al colaborador.",
+        "Revisa fechas, tipo de ausencia y antecedentes.",
+        "Registra la solicitud o su aprobación si corresponde.",
+        "Consulta el historial para verificar saldos."
+      ],
+      "notes": [
+        "Verifica las reglas legales y contractuales antes de aprobar."
+      ],
+      "keywords": [
+        "hr-permisos",
+        "Vacaciones y permisos",
+        "Recursos Humanos",
+        "vacaciones",
+        "y",
+        "permisos"
+      ]
+    },
+    {
+      "route": "connections",
+      "title": "Conexiones y servicios",
+      "group": "Administración",
+      "permission": "SUPERADMIN_ONLY",
+      "summary": "Administración reservada para SUPERADMIN.",
+      "steps": [
+        "Revisa el estado de servicios configurados.",
+        "Comprueba conectividad con pruebas de lectura permitidas.",
+        "Guarda parámetros seguros únicamente si corresponde.",
+        "Confirma que la operación de ventas y facturación continúe funcionando."
+      ],
+      "notes": [
+        "No documentar contraseñas, tokens ni proveedores de infraestructura en materiales para clientes."
+      ],
+      "keywords": [
+        "connections",
+        "Conexiones y servicios",
+        "Administración",
+        "conexiones",
+        "y",
+        "servicios"
+      ]
+    },
+    {
+      "route": "companies",
+      "title": "Empresa",
+      "group": "Administración",
+      "permission": "COMPANY_VIEW",
+      "summary": "Configura la identificación de la empresa activa.",
+      "steps": [
+        "Selecciona la empresa correcta.",
+        "Revisa nombre comercial, RUT, dirección, teléfono y logo.",
+        "Configura preferencias de documentos y exhibición del logo si están habilitadas.",
+        "Guarda y comprueba la cabecera y los formularios del sistema."
+      ],
+      "notes": [
+        "Los cambios de empresa y de sucursal no deben mezclar información de terceros."
+      ],
+      "keywords": [
+        "companies",
+        "Empresa",
+        "Administración",
+        "empresa"
+      ]
+    },
+    {
+      "route": "importer",
+      "title": "Importadores XLSX",
+      "group": "Administración",
+      "permission": "IMPORT_VIEW",
+      "summary": "Carga productos, clientes, listas y otros datos usando plantillas compatibles.",
+      "steps": [
+        "Descarga la plantilla del módulo correspondiente.",
+        "Comprueba tipos de columnas, identificadores y registros repetidos.",
+        "Previsualiza y valida las filas antes de confirmar.",
+        "Para cargas grandes, sigue el progreso por lotes y verifica errores.",
+        "Consulta el historial de importaciones para comprobar el resultado."
+      ],
+      "notes": [
+        "No repitas una carga parcial sin revisar si algunas filas ya fueron importadas."
+      ],
+      "keywords": [
+        "importer",
+        "Importadores XLSX",
+        "Administración",
+        "importadores",
+        "xlsx"
+      ]
+    },
+    {
+      "route": "modules",
+      "title": "Módulos",
+      "group": "Administración",
+      "permission": "MODULE_MANAGE",
+      "summary": "Controla la disponibilidad de funciones según la configuración administrativa.",
+      "steps": [
+        "Consulta los módulos existentes antes de modificar uno.",
+        "Comprueba dependencias y permisos del módulo.",
+        "Guarda la configuración y verifica acceso desde un perfil autorizado."
+      ],
+      "notes": [
+        "Desactivar un módulo no sustituye el control de permisos del servidor."
+      ],
+      "keywords": [
+        "modules",
+        "Módulos",
+        "Administración",
+        "módulos"
+      ]
+    },
+    {
+      "route": "billing-provider",
+      "title": "Proveedor de facturación",
+      "group": "Administración",
+      "permission": "BILLING_VIEW",
+      "summary": "Configura los parámetros tributarios de integración con acceso administrativo.",
+      "steps": [
+        "Accede solo con autorización de configuración tributaria.",
+        "Revisa ambiente de pruebas o producción y el estado de conexión.",
+        "Verifica datos fiscales de la empresa y formato de salida.",
+        "Realiza pruebas controladas antes de cambiar el ambiente a producción."
+      ],
+      "notes": [
+        "Nunca compartas credenciales ni capturas con claves visibles.",
+        "La emisión tributaria y la administración del proveedor tienen permisos diferentes."
+      ],
+      "keywords": [
+        "billing-provider",
+        "Proveedor de facturación",
+        "Administración",
+        "proveedor",
+        "de",
+        "facturación"
+      ]
+    },
+    {
+      "route": "security",
+      "title": "Roles y permisos",
+      "group": "Administración",
+      "permission": "ROLE_VIEW",
+      "summary": "Define perfiles de trabajo y controla operaciones sensibles.",
+      "steps": [
+        "Consulta los roles activos y sus permisos en español.",
+        "Crea un rol o modifica uno existente de acuerdo con tareas de negocio.",
+        "Asigna permisos de consulta, operación, emisión o administración según corresponda.",
+        "Verifica con una cuenta de prueba que no accede a módulos fuera del perfil."
+      ],
+      "notes": [
+        "Permisos individuales personalizados tienen prioridad sobre el rol.",
+        "No habilites configuración tributaria solo para permitir facturar desde POS."
+      ],
+      "keywords": [
+        "security",
+        "Roles y permisos",
+        "Administración",
+        "roles",
+        "y",
+        "permisos"
+      ]
+    },
+    {
+      "route": "users",
+      "title": "Usuarios",
+      "group": "Administración",
+      "permission": "USER_VIEW",
+      "summary": "Administra el acceso de personas, roles y sucursales.",
+      "steps": [
+        "Busca el usuario por nombre o correo.",
+        "Pulsa Editar para cambiar sus datos, roles y sucursales autorizadas.",
+        "Pulsa Permisos si necesita excepciones individuales a sus roles.",
+        "Guarda y prueba el acceso con la cuenta correspondiente."
+      ],
+      "notes": [
+        "Sin permisos personalizados el usuario hereda los roles; al personalizar se reemplaza el conjunto de permisos para esa empresa.",
+        "SUPERADMIN dispone de acceso total."
+      ],
+      "keywords": [
+        "users",
+        "Usuarios",
+        "Administración",
+        "usuarios"
+      ]
+    },
+    {
+      "route": "audit",
+      "title": "Auditoría y Monitoreo",
+      "group": "Sistema",
+      "permission": "AUDIT_VIEW",
+      "summary": "Consulta trazabilidad, errores y diagnósticos operativos.",
+      "steps": [
+        "Abre Auditoría y consulta los eventos disponibles.",
+        "Revisa usuario, fecha, acción, entidad y detalle del evento.",
+        "Para documentos tributarios, consulta también el historial del DTE y los eventos de recepción."
+      ],
+      "notes": [
+        "La auditoría permite explicar qué acción se realizó; un acuse técnico no equivale a una aceptación comercial."
+      ],
+      "keywords": [
+        "audit",
+        "Auditoría y Monitoreo",
+        "Sistema",
+        "auditoría",
+        "y",
+        "monitoreo"
+      ]
+    },
+    {
+      "route": "settings",
+      "title": "Configuración general",
+      "group": "Sistema",
+      "permission": "SETTINGS_VIEW",
+      "summary": "Personaliza el comportamiento permitido de SiasCloud.",
+      "steps": [
+        "Verifica la empresa activa.",
+        "Revisa las preferencias del módulo correspondiente.",
+        "Guarda los cambios y valida en un flujo de prueba.",
+        "Documenta cambios que impactan POS, stock, documentos o impresoras."
+      ],
+      "notes": [
+        "No cambies datos de conexión o permisos sin respaldo y autorización."
+      ],
+      "keywords": [
+        "settings",
+        "Configuración general",
+        "Sistema",
+        "configuración",
+        "general"
+      ]
+    },
+    {
+      "route": "print-formats",
+      "title": "Formatos de impresión",
+      "group": "Sistema",
+      "permission": "SETTINGS_VIEW",
+      "summary": "Configura la presentación de documentos internos y tributarios.",
+      "steps": [
+        "Selecciona el tipo de documento y formato compatible (A4, 80 mm o 58 mm).",
+        "Revisa tamaño de letra, márgenes y campos visibles si están disponibles.",
+        "Genera una vista previa y realiza una impresión de prueba.",
+        "Ajusta parámetros sin alterar la información tributaria obligatoria."
+      ],
+      "notes": [
+        "El PDF tributario debe conservar su información exigida; no se deben alterar timbres o datos oficiales."
+      ],
+      "keywords": [
+        "print-formats",
+        "Formatos de impresión",
+        "Sistema",
+        "formatos",
+        "de",
+        "impresión"
+      ]
+    },
+    {
+      "route": "notifications",
+      "title": "Notificaciones",
+      "group": "Sistema",
+      "permission": "NOTIFICATION_VIEW",
+      "summary": "Revisa avisos asociados a procesos y pedidos.",
+      "steps": [
+        "Abre la campana del header.",
+        "Selecciona la notificación y consulta el registro relacionado.",
+        "Marca como leída tras revisarla."
+      ],
+      "notes": [
+        "Marcar una notificación como leída no resuelve la incidencia de origen."
+      ],
+      "keywords": [
+        "notifications",
+        "Notificaciones",
+        "Sistema",
+        "notificaciones"
+      ]
+    }
+  ]
+}

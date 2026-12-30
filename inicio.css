@@ -1,0 +1,43 @@
+#app.app{grid-template-columns:minmax(0,1fr)!important}
+#app .workspace{grid-column:1;min-width:0}
+#app #sidebar{display:flex!important;position:fixed;inset:0 auto 0 0;width:min(314px,92vw)!important;transform:translateX(-105%);visibility:hidden;z-index:101;transition:transform .18s ease,visibility .18s}
+#app #sidebar.open,#app.fixedMenu #sidebar{transform:none;visibility:visible}
+#app #sidebarBackdrop{display:none}
+.menu-open #app #sidebarBackdrop{display:block;position:fixed;inset:0;opacity:1;pointer-events:auto;background:#07193370;z-index:100;border:0}
+#app #menuBtn,#app #sidebarMenuBtn{display:grid!important;flex-shrink:0}
+#app #goHome{color:var(--primary,#1763da);background:var(--surface-2);border:1px solid var(--border,#ccd6e2);border-radius:10px;padding:9px 12px;cursor:pointer;font-weight:650}
+#goHome[hidden]{display:none!important}
+#app #nav{flex:1;min-height:0;overflow-y:auto;display:block;color:#e3edff}
+#app #navSearch,.sc-home #scQuery{display:block;box-sizing:border-box;width:100%;padding:11px 13px;border:1px solid #8496ae60;border-radius:10px;margin:10px 0;background:var(--surface);color:var(--text);font:inherit}
+#nav h4{margin:17px 10px 6px;color:#aac3ec}
+#nav details summary,.sc-groups summary{cursor:pointer;padding:12px;font-weight:650}
+#nav details{border-bottom:1px solid #ffffff1a}
+#app .sc-route,#app .sc-star{display:flex;flex:1;min-width:0;gap:10px;align-items:center;text-align:left;padding:11px 10px;border:0;border-radius:9px;font:inherit;color:inherit;background:transparent;cursor:pointer}
+#app .sc-star{flex:0 0 40px;justify-content:center;font-size:21px;padding:6px}
+#app .sc-star[aria-pressed=true]{color:#df9a15}
+#app .sc-route:hover,#app .sc-star:hover{background:#739bd326}
+.sc-row,.sc-links,.sc-prefs,.sc-heading{display:flex;align-items:center;gap:6px}
+.sc-route svg,.sc-tile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.sc-home{max-width:980px;margin:clamp(12px,4vh,58px) auto;padding:0 6px 34px;color:var(--text)}
+.sc-heading{justify-content:space-between;margin-bottom:25px}
+.sc-heading small{color:var(--muted);font-size:15px;text-transform:capitalize}
+.sc-heading h2{font-size:clamp(25px,3vw,35px);line-height:1.2;margin:6px 0 0;color:inherit;letter-spacing:-.035em}
+.sc-heading button{background:transparent;color:inherit;border:0;font:inherit;cursor:pointer;text-decoration:underline}
+.sc-tiles,.sc-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sc-tile,.sc-groups details{color:inherit;background:var(--surface);border:1px solid #839ab937;box-shadow:0 4px 14px #12366108;border-radius:19px}
+.sc-tile{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;min-height:clamp(145px,21vh,199px);font:650 21px system-ui;cursor:pointer}
+.sc-tile:hover,.sc-tile:focus-visible{border-color:var(--tone);box-shadow:0 5px 16px #17385319}
+.sc-tile span{display:grid;place-items:center;width:62px;height:62px;border-radius:19px;background:var(--tone);color:white}
+.sc-tile svg{width:32px;height:32px}
+.sc-tile[data-sc=pos]{background:#175dcd;color:white}
+.sc-tile[data-sc=pos] span{background:#ffffff26}
+.sc-home h3{margin-top:22px}
+.sc-links,.sc-prefs{flex-wrap:wrap;gap:12px;margin:18px 0}
+#app .sc-links .sc-route{flex:0 1 auto;border:1px solid #839ab940;background:var(--surface);padding:12px 16px}
+.sc-groups{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sc-groups details{padding:6px 10px;border-radius:13px}
+.sc-prefs label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.sc-prefs input{width:18px;height:18px;accent-color:#175dcd}
+@media(min-width:1100px){#app.fixedMenu .workspace{margin-left:314px}}
+@media(max-width:1099px){.sc-prefs .pinChoice{display:none}}
+@media(max-width:680px){.sc-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.sc-tile{min-height:125px;font-size:17px;gap:10px}.sc-tile span{width:48px;height:48px;border-radius:14px}.sc-tile svg{width:26px;height:26px}.sc-groups{grid-template-columns:1fr}.sc-home{margin-top:10px}.sc-heading{margin-bottom:16px}#app #goHome{padding:8px}.sc-links{gap:7px}}

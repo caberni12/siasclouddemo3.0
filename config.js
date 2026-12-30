@@ -1,15 +1,16 @@
 // Conexión fija al proyecto Supabase del sistema.
 window.SIASCLOUD_CONFIG = {
   functionsBaseUrl: "https://vjgdftnsdkglhqwggapd.supabase.co/functions/v1",
-  systemFunction: "siascloud-erp",
   erpFunction: "siascloud-erp",
-  portalFunction: "siascloud-erp",
-  siiFunction: "siascloud-erp",
   fixedConnection: true,
   appName: "SiasCloud ERP",
-  storeFunction: "siascloud-erp",
+  facturacionFunction: "siascloud-facturacion",
   storeSlug: "",
   version: "3.3.0",
+  releaseVersion: "3.3.0.30.28.19",
+  releaseLabel: "B28.19 · Control de folios",
+  releaseBuild: "B28.19-CONTROL-FOLIOS",
+  build: "3.3.0-C7-MOTOR-BANCARIO-20261008",
   checkBackendVersion(backendVersion) {
     const parse=value=>{const match=String(value||'').trim().match(/^(\d+)\.(\d+)\.(\d+)$/);return match?match.slice(1).map(Number):null;};
     const frontend=parse(this.version),backend=parse(backendVersion);

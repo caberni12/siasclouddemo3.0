@@ -93,5 +93,53 @@
   ready.then(ok => { if (ok) { heartbeat(); setInterval(heartbeat,20000); } });
   window.addEventListener('pagehide',() => heartbeat(true));
   window.addEventListener('pageshow',() => heartbeat());
-  window.SiasDesktop = {get isDesktop() {return candidate && (!checked || verified);}, openPdf, openHtml, health:() => ready};
+  // SiasCloud Backup Control: la petición se valida en Windows contra la sesión SUPERADMIN del servidor.
+  async function backupRequest(action, payload={}, sessionToken='') {
+    if(!candidate || !(await ready)) throw new Error('Respaldo programado disponible solamente en el escritorio Windows.');
+    if(!sessionToken) throw new Error('Inicia sesión como SUPERADMIN.');
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+    try {
+      const response=await originalFetch('http://127.0.0.1:47861/api',{
+        method:'POST',mode:'cors',cache:'no-store',signal:controller.signal,
+        headers:{...headersFor('application/json'),'X-SiasCloud-Native-Token':token,'X-Sias-Session':sessionToken},
+        body:JSON.stringify({action,payload})
+      });
+      const result=await response.json();
+      if(!response.ok||!result.ok) throw new Error(result.message||'No fue posible actualizar la programación de respaldo.');
+      return result;
+    } catch(e) {
+      if(e.name==='AbortError') throw new Error('El servicio de respaldos tardó demasiado en responder.');
+      if(e instanceof TypeError) throw new Error('El controlador de respaldos no está disponible. Instala la versión actual de SiasCloud para Windows.');
+      throw e;
+    }finally{clearTimeout(timer)}
+  }
+  async function saveExport(name, jsonText, sessionToken, progress){
+    if(!candidate || !(await ready))throw new Error('Las dos copias requieren SiasCloud de escritorio.');
+    return new Promise((resolve,reject)=>{
+      if(!sessionToken)return reject(new Error('Inicia sesión como SUPERADMIN.'));
+      const xhr=new XMLHttpRequest();
+      xhr.open('POST','http://127.0.0.1:47861/export',true);
+      xhr.timeout=180000;
+      xhr.setRequestHeader('Content-Type','application/json; charset=utf-8');
+      xhr.setRequestHeader('X-SiasCloud-Token',token);
+      xhr.setRequestHeader('X-SiasCloud-Native-Token',token);
+      xhr.setRequestHeader('X-Sias-Session',sessionToken);
+      xhr.setRequestHeader('X-SiasCloud-File-Name',name);
+      xhr.upload.onprogress=e=>{if(e.lengthComputable&&typeof progress==='function')progress(Math.floor(e.loaded/e.total*100));};
+      xhr.onabort=()=>reject(new Error('Se interrumpió el guardado local.'));
+      xhr.onerror=()=>reject(new Error('El controlador local de respaldos no está activo. Reabre SiasCloud y verifica el controlador de respaldos.'));
+      xhr.ontimeout=()=>reject(new Error('Windows agotó el tiempo al guardar las copias.'));
+      xhr.onload=()=>{let r;try{r=JSON.parse(xhr.responseText)}catch{return reject(new Error('Respuesta inválida al guardar el respaldo.'))}if(xhr.status!==200||!r.ok)return reject(new Error(r.message||'No fue posible guardar las dos copias.'));resolve(r);};
+      xhr.send(jsonText);
+    });
+  }
+  async function asLabelRequest(action, sessionToken) {
+    if (!['status','open'].includes(action) || !candidate || !(await ready) || !sessionToken) throw new Error('La detección automática requiere SiasCloud de escritorio para Windows.');
+    const abort=new AbortController(),timer=setTimeout(()=>abort.abort(),30000);
+    try{
+      const result=await originalFetch('http://127.0.0.1:47861/aslabelpro',{method:'POST',mode:'cors',cache:'no-store',signal:abort.signal,headers:{...headersFor('application/json'),'X-SiasCloud-Native-Token':token,'X-Sias-Session':sessionToken},body:JSON.stringify({action})});
+      return await readResult(result);
+    }finally{clearTimeout(timer)}
+  }
+  window.SiasDesktop = {get isDesktop() {return candidate && (!checked || verified);}, openPdf, openHtml, asLabelRequest, health:() => ready, backups:{request:backupRequest,saveExport,openFolder:(sessionToken)=>backupRequest('open_backup_folder',{},sessionToken)}};
 })();

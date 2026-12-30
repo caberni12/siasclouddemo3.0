@@ -1,0 +1,4 @@
+bwip-js / @bwip-js/generic 4.11.4
+License: MIT
+Project: https://github.com/metafloor/bwip-js
+Used only to render the PDF417 representation of the TED returned by Facturacion.cl.

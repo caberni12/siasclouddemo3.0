@@ -1,0 +1,20 @@
+/* Visible filters shared by RRHH and treasury, including compact and touch screens. */
+.sias-record-filters{background:var(--surface,#fff);border:1px solid var(--border,#dce5f1);border-radius:14px;padding:16px 18px;box-shadow:0 2px 8px #152b4a05;margin:0 0 18px;color:var(--text,#172b48)}
+.sias-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.sias-filter-heading strong{font-size:14px;color:var(--text,#173459)}
+.sias-filter-clear{border:1px solid var(--border,#cbdbee);border-radius:8px;background:var(--surface,#fff);color:var(--primary,#185db7);font-size:12px;font-weight:600;padding:7px 11px;cursor:pointer;min-height:34px}
+.sias-filter-clear:hover{background:var(--surface-2,#f1f6ff)}
+.sias-filter-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px}
+.sias-filter-field{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;font-size:12px;font-weight:600}
+.sias-filter-field span{color:var(--muted,#526785)}
+.sias-filter-field input,.sias-filter-field select{box-sizing:border-box;width:100%;min-width:0;min-height:40px;border:1px solid var(--border,#cbdbee);border-radius:8px;padding:9px 10px;margin:0;background:var(--surface,#fff);color:var(--text,#1b3353);font:inherit;font-size:13px;font-weight:400}
+.sias-filter-field input::placeholder{color:var(--muted,#8191a6)}
+.sias-filter-field input:focus,.sias-filter-field select:focus,.sias-filter-clear:focus-visible{outline:2px solid var(--primary,#2175d5);outline-offset:2px}
+.sias-filter-field input[aria-invalid=true]{border-color:#c53838}
+.sias-filter-footer{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding-top:12px;font-size:12px;color:var(--muted,#677990)}
+.sias-filter-footer [data-filter-count]{color:var(--primary,#185db7);font-weight:600}
+.sias-filter-footer small{font-size:11px;line-height:1.5}
+.sias-filter-error{margin:10px 0 0;font-size:12px;color:#b22d2d}
+.sias-record-filters [hidden],.bank-legacy tr[hidden]{display:none!important}
+@media(max-width:1050px){.sias-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sias-record-filters{padding:14px 12px}.sias-filter-grid{grid-template-columns:minmax(0,1fr)}.sias-filter-heading{align-items:flex-start}.sias-filter-clear{min-height:40px}.sias-filter-field input,.sias-filter-field select{min-height:44px;font-size:16px}.sias-filter-footer{align-items:flex-start;flex-direction:column}}

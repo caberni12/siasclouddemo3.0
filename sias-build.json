@@ -1,0 +1,336 @@
+{
+  "version": "B28.19",
+  "build": "C30-R26-SET-AUTO-PROGRESS",
+  "assembled_at_utc": "2026-10-15",
+  "modules_included": [
+    "importer",
+    "billing-provider",
+    "pos",
+    "cash",
+    "credits",
+    "prices",
+    "staff",
+    "books",
+    "dashboard",
+    "products",
+    "hr",
+    "banks",
+    "inventory",
+    "movements",
+    "receipts",
+    "supplies",
+    "warehouses",
+    "customers",
+    "sales",
+    "documents",
+    "quotes",
+    "orders",
+    "requests",
+    "purchases",
+    "suppliers",
+    "wholesale",
+    "reports",
+    "billing",
+    "store",
+    "companies",
+    "users",
+    "security",
+    "modules",
+    "audit",
+    "print-formats",
+    "settings",
+    "notifications",
+    "portal",
+    "tienda",
+    "connections",
+    "help",
+    "aslabelpro"
+  ],
+  "modules": [
+    {
+      "route": "importer",
+      "name": "Importadores XLSX",
+      "permission": "IMPORT_VIEW",
+      "group": "Administración"
+    },
+    {
+      "route": "billing-provider",
+      "name": "Proveedor de facturación",
+      "permission": "BILLING_VIEW",
+      "group": "Administración"
+    },
+    {
+      "route": "pos",
+      "name": "Punto de venta",
+      "permission": "POS_VIEW",
+      "group": "Operación"
+    },
+    {
+      "route": "cash",
+      "name": "Caja y cierres",
+      "permission": "POS_VIEW",
+      "group": "Operación"
+    },
+    {
+      "route": "credits",
+      "name": "Créditos de clientes",
+      "permission": "CREDIT_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "prices",
+      "name": "Listas de precios",
+      "permission": "PRODUCT_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "staff",
+      "name": "Responsables",
+      "permission": "SALES_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "books",
+      "name": "Libros y mayor",
+      "permission": "REPORT_VIEW",
+      "group": "Análisis"
+    },
+    {
+      "route": "dashboard",
+      "name": "Dashboard",
+      "permission": "DASHBOARD_VIEW",
+      "group": "Operación"
+    },
+    {
+      "route": "products",
+      "name": "Maestro de Productos",
+      "permission": "PRODUCT_VIEW",
+      "group": "Operación"
+    },
+    {
+      "route": "hr",
+      "name": "Recursos Humanos",
+      "permission": "HR_VIEW",
+      "group": "Recursos Humanos"
+    },
+    {
+      "route": "banks",
+      "name": "Bancos y Tesorería",
+      "permission": "BANK_VIEW",
+      "group": "Bancos y Tesorería"
+    },
+    {
+      "route": "inventory",
+      "name": "Inventario",
+      "permission": "INVENTORY_VIEW",
+      "group": "Operación"
+    },
+    {
+      "route": "movements",
+      "name": "Libro de Movimientos",
+      "permission": "INVENTORY_VIEW",
+      "group": "Operación"
+    },
+    {
+      "route": "receipts",
+      "name": "Ingresos de mercadería",
+      "permission": "INVENTORY_VIEW",
+      "group": "Operación"
+    },
+    {
+      "route": "supplies",
+      "name": "Insumos y costos",
+      "permission": "PRODUCT_VIEW",
+      "group": "Operación"
+    },
+    {
+      "route": "warehouses",
+      "name": "Bodegas",
+      "permission": "INVENTORY_VIEW",
+      "group": "Operación"
+    },
+    {
+      "route": "customers",
+      "name": "Clientes",
+      "permission": "CUSTOMER_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "sales",
+      "name": "Ventas",
+      "permission": "SALES_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "documents",
+      "name": "Documentos",
+      "permission": "SALES_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "quotes",
+      "name": "Cotizaciones",
+      "permission": "SALES_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "orders",
+      "name": "Pedidos",
+      "permission": "SALES_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "requests",
+      "name": "Solicitudes web",
+      "permission": "SALES_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "purchases",
+      "name": "Compras",
+      "permission": "PURCHASE_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "suppliers",
+      "name": "Proveedores",
+      "permission": "SUPPLIER_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "wholesale",
+      "name": "Mayoristas",
+      "permission": "WHOLESALE_VIEW",
+      "group": "Comercial"
+    },
+    {
+      "route": "reports",
+      "name": "Reportes",
+      "permission": "REPORT_VIEW",
+      "group": "Análisis"
+    },
+    {
+      "route": "billing",
+      "name": "Emitir documentos",
+      "permission": "BILLING_VIEW",
+      "group": "Documentos y web"
+    },
+    {
+      "route": "store",
+      "name": "Sitio para clientes",
+      "permission": "SETTINGS_VIEW",
+      "group": "Documentos y web"
+    },
+    {
+      "route": "companies",
+      "name": "Empresa",
+      "permission": "COMPANY_VIEW",
+      "group": "Administración"
+    },
+    {
+      "route": "users",
+      "name": "Usuarios",
+      "permission": "USER_VIEW",
+      "group": "Administración"
+    },
+    {
+      "route": "security",
+      "name": "Roles y permisos",
+      "permission": "ROLE_VIEW",
+      "group": "Administración"
+    },
+    {
+      "route": "modules",
+      "name": "Módulos",
+      "permission": "MODULE_MANAGE",
+      "group": "Administración"
+    },
+    {
+      "route": "audit",
+      "name": "Auditoría",
+      "permission": "AUDIT_VIEW",
+      "group": "Sistema"
+    },
+    {
+      "route": "print-formats",
+      "name": "Formatos de impresión",
+      "permission": "SETTINGS_VIEW",
+      "group": "Sistema"
+    },
+    {
+      "route": "settings",
+      "name": "Configuración",
+      "permission": "SETTINGS_VIEW",
+      "group": "Sistema"
+    },
+    {
+      "route": "connections",
+      "name": "Conexiones y servicios",
+      "permission": "SUPERADMIN_ONLY",
+      "group": "Administración"
+    },
+    {
+      "route": "aslabelpro",
+      "name": "ASLabelPro · Etiquetas",
+      "permission": "PRODUCT_VIEW",
+      "group": "Integraciones"
+    }
+  ],
+  "barcode_original_measures_and_printing_preserved": false,
+  "barcode_product_master_shortcut": false,
+  "sii_function": "siascloud-sii (ARCHIVE_ONLY)",
+  "erp_function": "siascloud-erp",
+  "desktop_native_print_engine_preserved": true,
+  "desktop_installer_contains_current_frontend": true,
+  "bank_account_holder_rut": true,
+  "bank_account_holder_rut_required_and_validated": true,
+  "existing_bank_accounts_editable": true,
+  "ui_release": "B28.19 · Control de folios",
+  "section_navigation": {
+    "hr": [
+      "hr",
+      "hr-personas",
+      "hr-asistencia",
+      "hr-permisos",
+      "hr-liquidaciones",
+      "hr-contratos"
+    ],
+    "banks": [
+      "banks",
+      "banks-cuentas",
+      "banks-movimientos",
+      "banks-cartolas",
+      "banks-obligaciones"
+    ],
+    "mode": "direct-sidebar-pages",
+    "legacy_module_routes_preserved": true
+  },
+  "desktop_resources_embedded": true,
+  "window_title": "SiasCloud ERP 3.3.0.30.16 | estado red | fecha y hora | usuario | empresa",
+  "release_notes": "Consulta CAF SOAP de solo lectura y acceso al portal Facturacion.cl. Sin solicitud automática. Backend B28.19, sin SQL nuevo.",
+  "release_hotfix": "C30 R26",
+  "hotfix_scope": "Interruptores, controles de formulario, indicadores, grillas y modales adaptables",
+  "ui_patch": "C30-R11-BARCODE-HEADER",
+  "barcode_revision": "Generación de etiquetas exclusiva de ASLabelPro; escaneo SKU y código conservado en ERP.",
+  "pos_credit_field_revision": "C30-R11-R1-CREDITO-LEGIBLE",
+  "pos_credit_field_behavior": "Monto grande, saldo restante y limite combinado de credito en POS",
+  "sii_engine": {
+    "own_emission": false,
+    "archive_print_only": true,
+    "provider": "FACTURACION_CL"
+  },
+  "help_chapters": 47,
+  "ui_readiness": "Facturacion.cl; no emision propia",
+  "header_tax_environment": "Backend-scoped, no client override; unavailable is never displayed as production.",
+  "certification_status": "Motor propio retirado; emisión delegada a Facturacion.cl",
+  "desktop_main_exe_recompiled": false,
+  "desktop_auxiliary_b28_compiled": false,
+  "cleanup_guard": "CLEANUP_TEST_V2",
+  "cleanup_requires_verified_company_backups": true,
+  "cleanup_blocks_production": true,
+  "release_version": "3.3.0.30.28.19",
+  "installer_payload": "SIASZIP-B28-V001",
+  "barcode_generator_included": false,
+  "barcode_scan_retained": true,
+  "aslabelpro_launcher": "Native Windows installed app detection or official download; separate license"
+}

@@ -4,7 +4,7 @@
  let A;let jobSequence=0;const activeUrls=new Set(),pendingEmissions=new Map();
  function progressStart(label='Emitiendo documento tributario…'){
   let host=document.querySelector('[data-dte-progress-overlay]');
-  if(!host){host=document.createElement('div');host.setAttribute('data-dte-progress-overlay','');host.className='dte-progress-overlay';host.innerHTML='<div class="dte-progress-card" role="status" aria-live="polite"><div class="dte-progress-title">Procesando documento</div><div class="dte-progress-text"></div><div class="dte-progress-track"><i></i></div><small>No cierres esta ventana. SiasCloud está esperando la confirmación de Facturacion.cl.</small></div>';document.body.appendChild(host);}
+  if(!host){host=document.createElement('div');host.setAttribute('data-dte-progress-overlay','');host.className='dte-progress-overlay';host.innerHTML='<div class="dte-progress-card" role="status" aria-live="polite"><div class="dte-progress-title">Procesando documento</div><div class="dte-progress-text"></div><div class="dte-progress-track"><i></i></div><small>No cierres esta ventana. SiasCloud está procesando el documento tributario.</small></div>';document.body.appendChild(host);}
   host.hidden=false;host.classList.add('active');const text=host.querySelector('.dte-progress-text'),bar=host.querySelector('.dte-progress-track i');text.textContent=label;let value=8;bar.style.width=value+'%';clearInterval(host._timer);host._timer=setInterval(()=>{value=Math.min(90,value+(value<55?7:value<78?3:1));bar.style.width=value+'%';},260);return host;
  }
  function progressStep(host,label,value){if(!host)return;const text=host.querySelector('.dte-progress-text'),bar=host.querySelector('.dte-progress-track i');if(text&&label)text.textContent=label;if(bar&&value!=null)bar.style.width=Math.max(0,Math.min(100,value))+'%';}
@@ -113,7 +113,7 @@
   // no frenamos la caja; el usuario puede actualizar el mismo folio sin volver a emitir.
   for(let attempt=0;attempt<3;attempt++){
    if(v.discarded)return false;
-   try{assertContext(v);message(v,`DTE emitido · folio ${dte.folio||'confirmado'}. Preparando A4 oficial…`);const r=await A.erpCall('billing.pdf',{id:dte.id,...(refresh?{refresh:true}:{})});assertContext(v);Object.assign(dte,r.document||{});
+   try{assertContext(v);message(v,`DTE emitido · folio ${dte.folio||'confirmado'}. Preparando A4 oficial…`);const r=await A.erpCall('billing.pdf',{id:dte.id,...(refresh?{refresh:true}:{})});assertContext(v);if(r.html)return showHtml(r.html,v,'DTE '+(dte.folio||'')+' · A4');Object.assign(dte,r.document||{});
     const base64=String(r.pdf_base64||'').replace(/^data:application\/pdf;base64,/i,'').replace(/\s/g,'');if(base64.length>41943040)throw new Error('El PDF supera el tamaño admitido.');const raw=atob(base64);if(!raw.startsWith('%PDF-'))throw new Error('El proveedor devolvió un PDF inválido.');
     const bytes=Uint8Array.from(raw,c=>c.charCodeAt(0)),url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));activeUrls.add(url);
     const frame=v.frame,link=v.host.querySelector('[data-pdf-download]'),fileName='DTE_'+(dte.folio||'emitido')+'.pdf';v.ready=false;
@@ -145,16 +145,17 @@
   const phone=String(ticket.recipient_phone||'').trim(),digits=phone.replace(/\D/g,''),printed=String(ticket.head_text||'')+' '+String(ticket.foot_text||'');
   const extraPhone=phone&&(!digits||!printed.replace(/\D/g,'').includes(digits))?`<p class="provider recipient-phone">Teléfono: ${safe(phone)}</p>`:'';
   const is58=format==='58MM',paper=is58?'58mm':'80mm',content=is58?'52mm':'72mm',font=is58?'8.4px':'10.5px',company=(A.state.me?.companies||[]).find(c=>c.id===A.state.me?.companyId)||{},logo=(company.show_logo_documents!==false&&company.logo_url)?company.logo_url:'';return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DTE ${safe(ticket.folio||'')} · ${paper}</title><style>@page{size:${paper} auto;margin:0}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#000}body{font-family:"Courier New",monospace}.toolbar{position:sticky;top:0;display:flex;gap:8px;justify-content:center;padding:10px;background:#eef3f9;border-bottom:1px solid #ccd6e2;font:13px system-ui;z-index:2}.toolbar button{border:0;border-radius:8px;padding:9px 14px;background:#1769d2;color:#fff;font-weight:700;cursor:pointer}.ticket{width:${content};margin:0 auto;padding:${is58?'2.5mm 1.5mm 5mm':'3mm 2mm 6mm'};overflow:hidden}.company-logo{display:block;max-width:${is58?'34mm':'48mm'};max-height:${is58?'15mm':'20mm'};object-fit:contain;margin:0 auto 3mm}.provider{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-size:${font};line-height:1.25}.ted{display:flex;justify-content:center;width:100%;margin:${is58?'3mm':'4mm'} 0}.ted svg{display:block;width:100%;max-width:100%;height:auto}.meta{text-align:center;font:700 ${is58?'7.5px':'9px'} Arial,sans-serif;margin:2mm 0}.warning{font:8px Arial,sans-serif;text-align:center;margin-top:2mm}@media print{.toolbar{display:none}.ticket{margin:0 auto}}</style></head><body><div class="toolbar"><button onclick="window.print()">Imprimir ${paper}</button></div><main class="ticket">${logo?`<img class="company-logo" src="${safe(logo)}" alt="Logotipo de ${safe(company.trade_name||company.legal_name||'empresa')}">`:''}<pre class="provider">${safe(ticket.head_text||'')}</pre>${extraPhone}<div class="ted">${ticket.ted_svg||''}</div><pre class="provider">${safe(ticket.foot_text||'')}</pre><div class="meta">DTE ${safe(ticket.document_type)} · Folio ${safe(ticket.folio)} · ${safe(ticket.environment||'')}</div><div class="warning">Representación térmica del mismo DTE emitido por Facturacion.cl. No genera un nuevo folio.</div></main></body></html>`;}
- async function showThermal(dte,v,format){assertContext(v);message(v,`DTE emitido · folio ${dte.folio||'confirmado'}. Consultando ticket térmico oficial…`);const ticket=await A.erpCall('billing.ticket',{id:dte.id,format});assertContext(v);return showHtml(thermalHtml(ticket,format),v,`Ticket ${format==='58MM'?'57/58 mm':'80 mm'} · mismo DTE folio ${ticket.folio}`);}
+ async function showThermal(dte,v,format){assertContext(v);message(v,`DTE emitido · folio ${dte.folio||'confirmado'}. Consultando ticket térmico oficial…`);const ticket=await A.erpCall('billing.ticket',{id:dte.id,format});assertContext(v);if(ticket.html)return showHtml(ticket.html,v,'DTE '+(dte.folio||'')+' · '+format);return showHtml(thermalHtml(ticket,format),v,`Ticket ${format==='58MM'?'57/58 mm':'80 mm'} · mismo DTE folio ${ticket.folio}`);}
  async function show(dte,v=view(),format){
   if(!dte?.id){message(v,'No se encontró el DTE emitido.',true);return false;}
-  if(dte?.status&&dte.status!=='EMITIDO'){
+  if(dte?.status&&dte.status!=='EMITIDO'&&dte.provider!=='SII_PROPIO'){
    message(v,'Sincronizando el estado del DTE con Facturacion.cl…');
    try{const sync=await A.erpCall('billing.reconcile',{id:dte.id});Object.assign(dte,sync.document||{});}
    catch(error){message(v,'No se pudo sincronizar todavía: '+A.errorText(error),true);}
    if(dte.status!=='EMITIDO'){message(v,'La emisión sigue pendiente de confirmación. SiasCloud conservará el mismo intento y no generará otro folio.',true);return false;}
   }
   const selected=(format||await preferred(dte)).toUpperCase();
+  if(dte.provider==='SII_PROPIO'||dte.provider_response?.sii_dte_id){const r=await A.erpCall('billing.pdf',{id:dte.id,format:selected});return showHtml(r.html,v,'DTE '+(dte.folio||'')+' · '+selected);}
   try{
    if(selected==='A4')return await showA4(dte,v);
    try{return await showThermal(dte,v,selected==='58MM'?'58MM':'80MM');}
@@ -180,7 +181,7 @@
   const formatPromise=format?Promise.resolve(format):preferred({document_type:payload.document_type});
   // El POS ya cargó el teléfono en el modal. El backend valida el receptor al emitir.
   const phone=Object.prototype.hasOwnProperty.call(payload,'recipient_phone')?String(payload.recipient_phone??'').trim():(await recipient({document_id:payload.document_id})).phone;assertContext(v);
-  progressStep(progress,'Enviando DTE a Facturacion.cl…',34);
+  progressStep(progress,'Enviando documento tributario…',34);
   const result=await A.erpCall('billing.facturacioncl.issue',{...payload,recipient_phone:phone});
   progressStep(progress,`DTE emitido${result.document?.folio?` · folio ${result.document.folio}`:''}. Preparando impresión…`,74);
   const fmt=String(format||await formatPromise).toUpperCase();result.pdf_opened=await show(result.document,v,fmt);
